@@ -1,0 +1,2128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AgriLink Intelligence</title>
+  <meta name="description" content="AgriLink Intelligence: Pool Small Lots. Share Transport. Grow Every Harvest. Pooled produce orders, verified supplier records, and shared transport matching.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23133a2e%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22>🌱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. COLOR SYSTEM & DESIGN TOKENS (Deep Forest Slate + Warm Terracotta)
+       ========================================================================== */
+    :root {
+      box-sizing: border-box;
+      --bg: #f6f7f4;
+      --card: #ffffff;
+      --card-sub: #eff2ee;
+      --ink: #12241e;
+      --mut: #53665f;
+      --pri: #133a2e;
+      --pri-hv: #0d2920;
+      --pri2: #e6efe9;
+      --pri-ink: #133a2e;
+      --acc: #c85a32;
+      --acc2: #faebe5;
+      --acc-ink: #8f391a;
+      --bd: #dfe4de;
+      --bad: #b8293d;
+      --bad2: #fce8eb;
+      --ok: #166534;
+      --ok2: #e3f5ea;
+      --sh-sm: 0 1px 3px rgba(18, 36, 30, 0.05), 0 1px 2px rgba(18, 36, 30, 0.03);
+      --sh-md: 0 8px 24px -4px rgba(18, 36, 30, 0.08), 0 2px 6px -1px rgba(18, 36, 30, 0.04);
+      --font: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0c1411;
+        --card: #15211c;
+        --card-sub: #1c2b25;
+        --ink: #e8efe9;
+        --mut: #95a89e;
+        --pri: #34a873;
+        --pri-hv: #3ebd83;
+        --pri2: #193328;
+        --pri-ink: #6ee7b7;
+        --acc: #e57a44;
+        --acc2: #382117;
+        --acc-ink: #ffb088;
+        --bd: #24362e;
+        --bad: #fb7185;
+        --bad2: #3a1820;
+        --ok: #4ade80;
+        --ok2: #143322;
+        --sh-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+        --sh-md: 0 10px 28px -4px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c1411;
+      --card: #15211c;
+      --card-sub: #1c2b25;
+      --ink: #e8efe9;
+      --mut: #95a89e;
+      --pri: #34a873;
+      --pri-hv: #3ebd83;
+      --pri2: #193328;
+      --pri-ink: #6ee7b7;
+      --acc: #e57a44;
+      --acc2: #382117;
+      --acc-ink: #ffb088;
+      --bd: #24362e;
+      --bad: #fb7185;
+      --bad2: #3a1820;
+      --ok: #4ade80;
+      --ok2: #143322;
+      --sh-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --sh-md: 0 10px 28px -4px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.55 var(--font);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. RESPONSIVE SHELL: PHONE BROWSER + FULL LAPTOP / DESKTOP WEB APP
+       ========================================================================== */
+    #app {
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .intro {
+      display: none;
+    }
+
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Sticky Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: var(--card);
+      border-bottom: 1px solid var(--bd);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: calc(11px + env(safe-area-inset-top, 0px)) 16px 11px;
+    }
+
+    header b {
+      flex: 1;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    header button {
+      background: var(--card-sub);
+      color: var(--ink);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    header button:hover {
+      border-color: var(--pri);
+      background: var(--pri2);
+      color: var(--pri-ink);
+    }
+
+    .syn {
+      background: var(--acc2);
+      color: var(--acc-ink);
+      border-bottom: 1px solid var(--bd);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 16px;
+      text-align: center;
+    }
+
+    main {
+      padding: 16px;
+      width: 100%;
+    }
+
+    /* Fixed Mobile Bottom Nav */
+    nav.mnav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      display: flex;
+      background: var(--card);
+      border-top: 1px solid var(--bd);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    nav.mnav button {
+      flex: 1;
+      background: none;
+      border: 0;
+      color: var(--mut);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+
+    nav.mnav button.on {
+      color: var(--pri);
+      font-weight: 700;
+    }
+
+    /* Laptop & Desktop Breakpoint (>= 900px) */
+    @media (min-width: 900px) {
+      nav.mnav {
+        display: none;
+      }
+      .workspace {
+        padding-bottom: 36px;
+      }
+      main {
+        padding: 24px 28px;
+      }
+      .intro {
+        display: flex;
+        flex-direction: column;
+        width: 280px;
+        flex-shrink: 0;
+        background: var(--card);
+        border-right: 1px solid var(--bd);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding: 20px 16px;
+        overflow-y: auto;
+      }
+      .brand-head {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--bd);
+        margin-bottom: 14px;
+      }
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--pri);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .brand-head h1 {
+        font-size: 16px;
+        font-weight: 800;
+        margin: 0;
+        line-height: 1.2;
+      }
+      .motto-pill {
+        background: var(--pri2);
+        color: var(--pri-ink);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.4;
+        margin-bottom: 14px;
+      }
+      .dnav {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        margin-bottom: 16px;
+      }
+      .dnav button {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 11px;
+        border: 0;
+        background: transparent;
+        color: var(--mut);
+        font: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.15s ease;
+      }
+      .dnav button:hover {
+        background: var(--card-sub);
+        color: var(--ink);
+      }
+      .dnav button.on {
+        background: var(--pri);
+        color: #fff;
+        font-weight: 700;
+      }
+      .flow-guide {
+        margin-top: auto;
+        background: var(--card-sub);
+        border: 1px solid var(--bd);
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 12px;
+      }
+      .flow-guide p {
+        margin: 0 0 6px;
+        color: var(--ink);
+      }
+      .flow-guide ol {
+        margin: 0;
+        padding-left: 17px;
+        color: var(--mut);
+      }
+      .flow-guide li {
+        margin-bottom: 4px;
+      }
+    }
+
+    /* ==========================================================================
+       3. INTERIOR UI COMPONENTS & RESPONSIVE GRIDS
+       ========================================================================== */
+    .ic {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+    .st {
+      fill: var(--acc);
+      stroke: none;
+      width: 14px;
+      height: 14px;
+      vertical-align: -1px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .mut {
+      color: var(--mut);
+      font-size: 13.5px;
+    }
+
+    .g2, .g3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 680px) {
+      .g2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .g3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1120px) {
+      .g3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      display: block;
+      width: 100%;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 0 0 14px;
+      box-shadow: var(--sh-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    button.card {
+      cursor: pointer;
+    }
+    button.card:hover {
+      border-color: var(--pri);
+      box-shadow: var(--sh-md);
+    }
+    .g2 > .card, .g3 > .card {
+      margin-bottom: 0;
+    }
+
+    /* Motto Hero Banner on Home Hub */
+    .hero {
+      background: linear-gradient(135deg, #133a2e 0%, #1d5443 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--sh-md);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .hero h2 {
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .hero p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 13.5px;
+      margin: 0 0 14px;
+      max-width: 680px;
+    }
+    .hero input {
+      margin: 0;
+      background: var(--card);
+      color: var(--ink);
+      border: 0;
+      max-width: 520px;
+    }
+
+    /* Service Action Grid */
+    .svc {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    @media (min-width: 760px) {
+      .svc {
+        grid-template-columns: repeat(8, 1fr);
+      }
+    }
+    .svc button {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 15px;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      padding: 13px 6px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--sh-sm);
+      transition: all 0.16s ease;
+    }
+    .svc button:hover {
+      transform: translateY(-2px);
+      border-color: var(--pri);
+      box-shadow: var(--sh-md);
+    }
+    .svc button .ic {
+      color: var(--pri);
+      width: 26px;
+      height: 26px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font: inherit;
+      font-weight: 700;
+      background: var(--pri);
+      color: #fff;
+      margin: 8px 0 0;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--pri-hv);
+    }
+    .btn.alt {
+      background: var(--pri2);
+      color: var(--pri-ink);
+    }
+    .btn.alt:hover {
+      filter: brightness(0.96);
+    }
+    .btn.acc {
+      background: var(--acc);
+      color: #fff;
+    }
+    .btn.bad {
+      background: var(--bad2);
+      color: var(--bad);
+    }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0 12px;
+    }
+    .chip {
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--pri);
+    }
+    .chip.on {
+      background: var(--pri);
+      color: #fff;
+      border-color: var(--pri);
+    }
+
+    /* Rows & Badges */
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--bd);
+    }
+    .row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .badge {
+      display: inline-block;
+      border-radius: 7px;
+      padding: 2px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--pri2);
+      color: var(--pri-ink);
+    }
+    .badge.n {
+      background: var(--acc2);
+      color: var(--acc-ink);
+    }
+
+    /* Form Controls */
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      margin: 4px 0 11px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mut);
+    }
+
+    /* Progress Steps */
+    .steps {
+      display: flex;
+      gap: 5px;
+      margin: 12px 0;
+    }
+    .steps span {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bd);
+    }
+    .steps span.on {
+      background: var(--pri);
+    }
+
+    /* Product Cards */
+    .pc {
+      display: flex;
+      gap: 13px;
+    }
+    .sw {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 24px;
+      flex: none;
+    }
+    .big {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .ok {
+      color: var(--ok);
+    }
+    .warn {
+      color: var(--bad);
+    }
+
+    /* Horizontal Scroller for Buy Again */
+    .hs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .hs .card {
+      margin: 0;
+    }
+
+    /* Role Selector */
+    .sel {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 6px 0 12px;
+    }
+    .sel button {
+      background: var(--card);
+      border: 2px solid var(--bd);
+      border-radius: 14px;
+      padding: 12px 4px;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .sel button.on {
+      border-color: var(--pri);
+      background: var(--pri2);
+      color: var(--pri-ink);
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--acc);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       4. STORY-DRIVEN INTRO SPLASH ANIMATION (Carries Core Pooling & Transport Idea)
+       ========================================================================== */
+    .sp {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 25%, #1d5241 0%, #0d261e 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .sp-controls {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      gap: 8px;
+    }
+    .sp-controls button {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sp-box {
+      max-width: 430px;
+      width: 100%;
+    }
+    .sp svg.sc {
+      width: 300px;
+      height: 148px;
+      margin: 0 auto;
+      display: block;
+    }
+    .sp h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 10px 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .sp p {
+      margin: 0 auto;
+      opacity: 0.9;
+      font-size: 14.5px;
+      max-width: 360px;
+    }
+    .sp-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 20px;
+    }
+    .sp-dots span {
+      width: 24px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .sp-dots span.on {
+      background: #e57a44;
+      width: 42px;
+    }
+
+    .sp .dr {
+      stroke-dasharray: 220;
+      animation: dr 0.95s ease-out forwards;
+    }
+    .sp .ml {
+      animation: ml 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .sp .mr {
+      animation: mr 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .sp .tk {
+      animation: mv 1.15s ease-in-out forwards;
+    }
+    .sp .bar {
+      transform-origin: bottom;
+      transform-box: fill-box;
+      animation: gr 0.8s ease-out forwards;
+    }
+    .sp .pop {
+      animation: pop 0.5s ease-out both;
+    }
+
+    @keyframes dr { from { stroke-dashoffset: 220; } to { stroke-dashoffset: 0; } }
+    @keyframes ml { from { transform: translateX(-42px); opacity: 0.2; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes mr { from { transform: translateX(42px); opacity: 0.2; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes mv { from { transform: translateX(-75px); } to { transform: translateX(65px); } }
+    @keyframes gr { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .sp * { animation-duration: 0.01s !important; } }
+
+    .auth-box {
+      max-width: 460px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Vector Icons -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19l7-7"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.5-1A4.5 4.5 0 0117 18z"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></symbol>
+      <symbol id="i-pool" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="17" r="3"/><path d="M8 9l3 5M16 9l-3 5"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app"></div>
+
+  <script>
+    const $ = s => document.querySelector(s);
+
+    // State
+    const S = {
+      lg: "en",
+      th: "auto",
+      scr: "splash",
+      h: [],
+      sp: 0,
+      au: "in",
+      role: "buyer",
+      srt: "best",
+      mk: "All",
+      sup: "A",
+      plan: "bal",
+      ms: 3,
+      car: null,
+      stage: 0,
+      cx: 0,
+      recv: 1000,
+      tab: "price",
+      fl: [1, 0, 0],
+      vm: "req",
+      vd: 0,
+      pr: 0,
+      qd: 0,
+      sd: 0
+    };
+
+    // Bengali numeral & currency formatters
+    const toBnNum = str => String(str).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+    const fn = n => {
+      const s = Math.round(n).toLocaleString("en-US");
+      return S.lg === "bn" ? toBnNum(s) : s;
+    };
+    const fd = n => (S.lg === "bn" ? toBnNum(n) : String(n));
+    const fm = n => "৳" + fn(n);
+
+    // 100% Bilingual Dictionary (English & Bangla)
+    const L = {
+      en: {
+        brand: "AgriLink Intelligence",
+        motto: "Pool Small Lots. Share Transport. Grow Every Harvest.",
+        mottoSub: "Connecting small produce lots across farms into bulk orders and matching shared return-trip vehicles for lower-cost delivery.",
+        protoNote: "Prototype with synthetic data. Not live.",
+        protoShort: "A prototype for small produce traders. All data is synthetic. Backend, database and AI are built in the Dec 11 to 20 build phase.",
+        tryFlow: "Try this flow",
+        step1: "Log in, then choose Buy produce",
+        step2: "Add to request, then Get recommendation",
+        step3: "Pick a transport option and place the order",
+        step4: "Simulate a supplier cancellation and approve the replacement",
+        step5: "Confirm the received quantity, then open the Day Book",
+        skip: "Skip",
+        enter: "Enter",
+        // Intro Splash 3 stages
+        sp1H: "Pool Small Lots",
+        sp1P: "Combine 300 kg + 500 kg + 200 kg from multiple farms into one 1,000 kg bulk order.",
+        sp2H: "Share Transport",
+        sp2P: "Match pooled loads with return-trip pickups & trucks to cut per-kg delivery cost.",
+        sp3H: "Deliver & Prosper",
+        sp3P: "Verified supplier records, backup protection, and better returns for every harvest.",
+        // Nav & Core Views
+        hi: "What do you need today?",
+        buy: "Buy produce",
+        sell: "Sell produce",
+        veh: "Vehicle",
+        ord: "Orders",
+        book: "Day Book",
+        pulse: "Market news",
+        me: "Profile",
+        home: "Home",
+        supTitle: "Supplier",
+        reqTitle: "New request",
+        recTitle: "Recommendation",
+        srch: "Search tomato, potato, onion",
+        today: "Today’s market",
+        login: "Log in",
+        create: "Create account",
+        ph: "Phone number",
+        pw: "Password",
+        name: "Business name",
+        bizDef: "Rahman Fresh Traders",
+        use: "How will you use AgriLink?",
+        b: "Buy",
+        s: "Sell",
+        c: "Carry",
+        out: "Log out",
+        demoOnly: "Demo only. Nothing is saved or sent.",
+        // Hub
+        weatherSample: "Gazipur, rain likely (sample)",
+        tomatoSamplePrice: "৳60–70/kg tomato",
+        sampleNotLive: "Sample, not live",
+        activeOrd: "Active order",
+        activeOrdSub: "1,000 kg tomatoes to Dhaka",
+        buyAgain: "Buy again",
+        kg: "kg",
+        // Crops & Days
+        All: "All",
+        Tomato: "Tomato",
+        Potato: "Potato",
+        Onion: "Onion",
+        Thu: "Thu",
+        Fri: "Fri",
+        Sat: "Sat",
+        // Market & Profile
+        best: "Best match",
+        price: "Price",
+        rel: "Reliability",
+        rate: "Rating",
+        verSample: "Verified (sample)",
+        newSup: "New supplier",
+        newSupHist: "New supplier, limited history",
+        delivered: "Delivered",
+        delivBy: "delivery by",
+        viewSup: "View supplier",
+        addReq: "Add to request",
+        idVer: "Identity verified (sample)",
+        delivRec: "Delivery record",
+        buyerConf: "Buyer-confirmed orders only. Synthetic sample.",
+        compOrd: "Completed orders",
+        fulfill: "Fulfillment",
+        onTime: "On time",
+        cxAfter: "Cancellations after acceptance",
+        noConfYet: "No confirmed orders yet, so no rating is shown.",
+        reqQuote: "Request a quote",
+        // Request Form
+        typeSpeak: "Type or speak your order, in Bangla or English",
+        sampleTxt: "১০০০ কেজি টমেটো, ঢাকা, বৃহস্পতিবার",
+        fillForm: "Fill the form from my text",
+        demoParse: "Demo: fills a sample. Real understanding of Bangla text is built after Dec 11.",
+        prod: "Product",
+        qtyKg: "Quantity (kg)",
+        delivTo: "Deliver to",
+        dhaka: "Dhaka",
+        mymensingh: "Mymensingh",
+        neededBy: "Needed by",
+        maxSup: "Maximum suppliers",
+        one: "One",
+        two: "Two",
+        three: "Three",
+        matters: "What matters most",
+        cost: "Lowest cost",
+        mostRel: "Most reliable",
+        bal: "Best overall",
+        getRec: "Get recommendation",
+        // Recommendation
+        recNote: "AgriLink recommends and you decide. Illustrative synthetic numbers, not a guarantee.",
+        capWarn1: "Your limit of ",
+        capWarn2: " supplier ruled out the first plan.",
+        capWarn2Pl: " suppliers ruled out the first plan.",
+        capWarnSingle: " No single supplier here covers 1,000 kg, so the closest two-supplier plan is shown.",
+        at: "at",
+        produce: "Produce",
+        transport: "Transport",
+        totDeliv: "Total delivered cost",
+        estOtif: "Estimated on-time-in-full",
+        synEst: "Synthetic estimate, to be calibrated on real outcomes.",
+        backupSup: "Backup supplier",
+        approvePlace: "Approve and place order",
+        // Order
+        ordId: "Order #A-1042",
+        st0: "Awaiting supplier acceptance",
+        st1: "Confirmed",
+        st2: "Picked up, in transit",
+        st3: "Delivered, awaiting your confirmation",
+        st4: "Completed",
+        stShort0: "Awaiting supplier",
+        stShort3: "Delivered, awaiting confirmation",
+        suppliers: "Suppliers",
+        cancelled: "(cancelled)",
+        notChosen: "Not chosen yet",
+        cxMsg1: "cancelled",
+        cxMsg2: "Suggested replacement:",
+        cxMsg3: "Cost change",
+        apprRep: "Approve replacement",
+        rej: "Reject",
+        repAppr: "Replacement approved.",
+        nowCovers: "now covers",
+        shortRec: "Shortfall recorded:",
+        simNext: "Simulate next step",
+        simCx: "Simulate supplier cancellation",
+        confArr: "Confirm what arrived",
+        recvQty: "Received quantity (kg)",
+        confRecv: "Confirm received quantity",
+        onlyConf: "Only confirmed quantity counts as business.",
+        compMsg: "Completed.",
+        recInBook: "recorded in your Day Book.",
+        seeBook: "See Day Book",
+        // Vehicle
+        reqVeh: "Request a vehicle",
+        postTrip: "Post a trip",
+        date: "Date",
+        from: "From",
+        to: "To",
+        loadKg: "Load (kg)",
+        freeCap: "Free capacity (kg)",
+        vehType: "Vehicle type",
+        pickup: "Pickup",
+        covTruck: "Covered truck",
+        refrig: "Refrigerated",
+        findVeh: "Find vehicles",
+        reqThisVeh: "Request this vehicle",
+        tripPosted: "Trip posted.",
+        tripPostedSub: "Buyers and suppliers can request it. Demo only.",
+        // Sell
+        postList: "Post a listing",
+        qtyAvail: "Quantity available (kg)",
+        pricePerKg: "Price (৳ per kg)",
+        readyBy: "Ready by",
+        listPosted: "Listing posted.",
+        listPostedSub: "Buyers can now find it under Buy produce. Demo only, nothing is saved.",
+        // Day Book
+        privBiz: "Private to your business. Synthetic sample.",
+        boughtToday: "Bought today",
+        soldToday: "Sold today",
+        estMargin: "Estimated margin",
+        dues: "Dues",
+        entries: "Entries",
+        verified: "verified",
+        selfRep: "self-reported",
+        ordAppears: "Order #A-1042 appears after delivery is confirmed.",
+        quickAdd: "Quick add an off-platform trade",
+        // Pulse (Market News)
+        pulseNote: "Sample content, not live. The real version cites official sources with date, market, unit and link.",
+        tPrice: "Prices",
+        tWeather: "Weather",
+        tNews: "Crop news",
+        followLbl: "Follow:",
+        following: "Following ",
+        follow: "Follow ",
+        sample: "Sample",
+        // Profile
+        demoAcc: "Demo account",
+        yourBiz: "Your business",
+        boughtMo: "Bought this month",
+        soldMo: "Sold this month",
+        yourRec: "Your fulfillment record",
+        recOrds: "Recent orders"
+      },
+      bn: {
+        brand: "এগ্রিলিংক ইন্টেলিজেন্স",
+        motto: "ছোট লট একত্র করুন। পরিবহন ভাগাভাগি করুন। প্রতিটি ফসলে লাভ বাড়ান।",
+        mottoSub: "একাধিক খামারের ছোট ছোট ফসলের লট একত্র করে বড় অর্ডার তৈরি এবং ফিরতি বা শেয়ারড গাড়িতে কম খরচে ডেলিভারি নিশ্চিত করা।",
+        protoNote: "কৃত্রিম তথ্যসহ প্রোটোটাইপ। সরাসরি লাইভ নয়।",
+        protoShort: "ক্ষুদ্র ফসল ব্যবসায়ীদের জন্য প্রোটোটাইপ। সব তথ্য নমুনা হিসেবে ব্যবহৃত। ১১ থেকে ২০ ডিসেম্বরের ধাপে ব্যাকএন্ড, ডাটাবেস ও এআই যুক্ত হবে।",
+        tryFlow: "এই ধাপগুলো পরীক্ষা করুন",
+        step1: "লগইন করুন, এরপর ‘কিনুন’ নির্বাচন করুন",
+        step2: "অনুরোধে যোগ করুন, এরপর ‘সুপারিশ নিন’ চাপুন",
+        step3: "একটি পরিবহন বেছে নিয়ে অর্ডার দিন",
+        step4: "সরবরাহকারী বাতিলের সিমুলেশন করে বিকল্প অনুমোদন করুন",
+        step5: "প্রাপ্ত পরিমাণ নিশ্চিত করুন, এরপর ‘হিসাব খাতা’ দেখুন",
+        skip: "এড়িয়ে যান",
+        enter: "প্রবেশ করুন",
+        // Intro Splash 3 stages
+        sp1H: "ছোট লট একত্র করুন",
+        sp1P: "বিভিন্ন খামারের ৩০০ কেজি + ৫০০ কেজি + ২০০ কেজি একত্র করে ১,০০০ কেজির বড় অর্ডার তৈরি করুন।",
+        sp2H: "পরিবহন ভাগাভাগি করুন",
+        sp2P: "ফিরতি পিকআপ বা শেয়ারড ট্রাকে পণ্য পরিবহন করে কেজিপ্রতি ডেলিভারি খরচ কমান।",
+        sp3H: "নিশ্চিন্ত ডেলিভারি ও সমৃদ্ধি",
+        sp3P: "যাচাইকৃত সরবরাহকারী রেকর্ড, বিকল্প সুরক্ষা এবং প্রতিটি ফসলে ভালো মুনাফা।",
+        // Nav & Core Views
+        hi: "আজ কী লাগবে?",
+        buy: "কিনুন",
+        sell: "বিক্রি করুন",
+        veh: "গাড়ি",
+        ord: "অর্ডার",
+        book: "হিসাব খাতা",
+        pulse: "বাজার খবর",
+        me: "প্রোফাইল",
+        home: "হোম",
+        supTitle: "সরবরাহকারী",
+        reqTitle: "নতুন অনুরোধ",
+        recTitle: "সুপারিশ",
+        srch: "টমেটো, আলু, পেঁয়াজ খুঁজুন",
+        today: "আজকের বাজার",
+        login: "লগইন",
+        create: "অ্যাকাউন্ট খুলুন",
+        ph: "ফোন নম্বর",
+        pw: "পাসওয়ার্ড",
+        name: "ব্যবসার নাম",
+        bizDef: "রহমান ফ্রেশ ট্রেডার্স",
+        use: "কীভাবে ব্যবহার করবেন?",
+        b: "কিনব",
+        s: "বেচব",
+        c: "বহন করব",
+        out: "লগ আউট",
+        demoOnly: "শুধুমাত্র ডেমো। কোনো তথ্য সংরক্ষণ বা পাঠানো হচ্ছে না।",
+        // Hub
+        weatherSample: "গাজীপুর, বৃষ্টির সম্ভাবনা (নমুনা)",
+        tomatoSamplePrice: "৳৬০–৭০/কেজি টমেটো",
+        sampleNotLive: "নমুনা, লাইভ নয়",
+        activeOrd: "চলমান অর্ডার",
+        activeOrdSub: "১,০০০ কেজি টমেটো, গন্তব্য ঢাকা",
+        buyAgain: "আবার কিনুন",
+        kg: "কেজি",
+        // Crops & Days
+        All: "সব",
+        Tomato: "টমেটো",
+        Potato: "আলু",
+        Onion: "পেঁয়াজ",
+        Thu: "বৃহস্পতি",
+        Fri: "শুক্র",
+        Sat: "শনি",
+        // Market & Profile
+        best: "সেরা সমন্বয়",
+        price: "দাম",
+        rel: "নির্ভরযোগ্যতা",
+        rate: "রেটিং",
+        verSample: "যাচাইকৃত (নমুনা)",
+        newSup: "নতুন সরবরাহকারী",
+        newSupHist: "নতুন সরবরাহকারী, সীমিত ইতিহাস",
+        delivered: "সফল ডেলিভারি",
+        delivBy: "ডেলিভারির দিন",
+        viewSup: "সরবরাহকারী দেখুন",
+        addReq: "অনুরোধে যোগ করুন",
+        idVer: "পরিচয় যাচাইকৃত (নমুনা)",
+        delivRec: "ডেলিভারি রেকর্ড",
+        buyerConf: "শুধুমাত্র ক্রেতার নিশ্চিত করা অর্ডার। নমুনা তথ্য।",
+        compOrd: "সম্পন্ন অর্ডার",
+        fulfill: "সরবরাহ পূর্ণতা",
+        onTime: "সময়মতো ডেলিভারি",
+        cxAfter: "গ্রহণের পর বাতিল",
+        noConfYet: "এখনো কোনো নিশ্চিত অর্ডার নেই, তাই রেটিং দেখানো হচ্ছে না।",
+        reqQuote: "দরপত্রের অনুরোধ করুন",
+        // Request Form
+        typeSpeak: "বাংলা বা ইংরেজিতে আপনার অর্ডার লিখুন বা বলুন",
+        sampleTxt: "১০০০ কেজি টমেটো, ঢাকা, বৃহস্পতিবার",
+        fillForm: "লেখা থেকে ফর্ম পূরণ করুন",
+        demoParse: "ডেমো: নমুনা তথ্য পূরণ করে। বাংলা লেখার প্রকৃত বিশ্লেষণ ১১ ডিসেম্বরের পর যুক্ত হবে।",
+        prod: "পণ্য",
+        qtyKg: "পরিমাণ (কেজি)",
+        delivTo: "ডেলিভারির স্থান",
+        dhaka: "ঢাকা",
+        mymensingh: "ময়মনসিংহ",
+        neededBy: "কবে প্রয়োজন",
+        maxSup: "সর্বোচ্চ সরবরাহকারী",
+        one: "একজন",
+        two: "দুইজন",
+        three: "তিনজন",
+        matters: "কোনটি সবচেয়ে গুরুত্বপূর্ণ",
+        cost: "সবচেয়ে কম খরচ",
+        mostRel: "সবচেয়ে নির্ভরযোগ্য",
+        bal: "সেরা সমন্বয়",
+        getRec: "সুপারিশ নিন",
+        // Recommendation
+        recNote: "এগ্রিলিংক সুপারিশ করে এবং সিদ্ধান্ত আপনার। এটি নমুনা হিসাব, কোনো নিশ্চয়তা নয়।",
+        capWarn1: "আপনার ",
+        capWarn2: " জন সরবরাহকারীর সীমার কারণে প্রথম পরিকল্পনাটি বাদ পড়েছে।",
+        capWarn2Pl: " জন সরবরাহকারীর সীমার কারণে প্রথম পরিকল্পনাটি বাদ পড়েছে।",
+        capWarnSingle: " কোনো একক সরবরাহকারীর কাছে ১,০০০ কেজি নেই, তাই নিকটতম দুই সরবরাহকারীর পরিকল্পনা দেখানো হলো।",
+        at: "দরে",
+        produce: "পণ্যের মূল্য",
+        transport: "পরিবহন খরচ",
+        totDeliv: "মোট ডেলিভারি খরচ",
+        estOtif: "সময়মতো পূর্ণ ডেলিভারির সম্ভাবনা",
+        synEst: "নমুনা অনুমান, প্রকৃত ফলাফলের ভিত্তিতে হালনাগাদ হবে।",
+        backupSup: "বিকল্প সরবরাহকারী",
+        approvePlace: "অনুমোদন করুন ও অর্ডার দিন",
+        // Order
+        ordId: "অর্ডার #A-1042",
+        st0: "সরবরাহকারীর সম্মতির অপেক্ষায়",
+        st1: "নিশ্চিত হয়েছে",
+        st2: "সংগ্রহ করা হয়েছে, পথে আছে",
+        st3: "পৌঁছেছে, আপনার নিশ্চিতকরণের অপেক্ষায়",
+        st4: "সম্পন্ন",
+        stShort0: "সরবরাহকারীর অপেক্ষায়",
+        stShort3: "পৌঁছেছে, নিশ্চিতকরণের অপেক্ষায়",
+        suppliers: "সরবরাহকারী",
+        cancelled: "(বাতিল)",
+        notChosen: "এখনো নির্বাচন করা হয়নি",
+        cxMsg1: "বাতিল করেছেন",
+        cxMsg2: "প্রস্তাবিত বিকল্প:",
+        cxMsg3: "খরচের পরিবর্তন",
+        apprRep: "বিকল্প অনুমোদন করুন",
+        rej: "প্রত্যাখ্যান করুন",
+        repAppr: "বিকল্প অনুমোদিত হয়েছে।",
+        nowCovers: "এখন সরবরাহ করবে",
+        shortRec: "ঘাটতি নথিভুক্ত হয়েছে:",
+        simNext: "পরবর্তী ধাপ দেখুন",
+        simCx: "সরবরাহকারী বাতিল সিমুলেট করুন",
+        confArr: "কতটুকু পৌঁছেছে নিশ্চিত করুন",
+        recvQty: "প্রাপ্ত পরিমাণ (কেজি)",
+        confRecv: "প্রাপ্ত পরিমাণ নিশ্চিত করুন",
+        onlyConf: "শুধুমাত্র নিশ্চিতকৃত পরিমাণই ব্যবসা হিসেবে গণ্য হয়।",
+        compMsg: "সম্পন্ন হয়েছে।",
+        recInBook: "আপনার হিসাব খাতায় নথিভুক্ত হয়েছে।",
+        seeBook: "হিসাব খাতা দেখুন",
+        // Vehicle
+        reqVeh: "গাড়ির অনুরোধ করুন",
+        postTrip: "ট্রিপ পোস্ট করুন",
+        date: "তারিখ",
+        from: "কোথা থেকে",
+        to: "কোথায়",
+        loadKg: "পণ্যের ওজন (কেজি)",
+        freeCap: "খালি ধারণক্ষমতা (কেজি)",
+        vehType: "গাড়ির ধরন",
+        pickup: "পিকআপ",
+        covTruck: "কভার্ড ট্রাক",
+        refrig: "রেফ্রিজারেটেড",
+        findVeh: "গাড়ি খুঁজুন",
+        reqThisVeh: "এই গাড়ির অনুরোধ করুন",
+        tripPosted: "ট্রিপ পোস্ট হয়েছে।",
+        tripPostedSub: "ক্রেতা ও সরবরাহকারীরা এটি অনুরোধ করতে পারবেন। শুধুমাত্র ডেমো।",
+        // Sell
+        postList: "পণ্য বিক্রির তালিকা দিন",
+        qtyAvail: "মজুদ পরিমাণ (কেজি)",
+        pricePerKg: "দাম (৳ প্রতি কেজি)",
+        readyBy: "প্রস্তুত থাকবে",
+        listPosted: "তালিকা পোস্ট হয়েছে।",
+        listPostedSub: "ক্রেতারা এখন ‘কিনুন’ অংশে এটি দেখতে পাবেন। শুধুমাত্র ডেমো, কিছুই সংরক্ষিত হয় না।",
+        // Day Book
+        privBiz: "আপনার ব্যবসার ব্যক্তিগত হিসাব। নমুনা তথ্য।",
+        boughtToday: "আজকের কেনা",
+        soldToday: "আজকের বিক্রি",
+        estMargin: "আনুমানিক লাভ",
+        dues: "বকেয়া",
+        entries: "লেনদেনসমূহ",
+        verified: "যাচাইকৃত",
+        selfRep: "স্ব-নথিভুক্ত",
+        ordAppears: "ডেলিভারি নিশ্চিত হওয়ার পর অর্ডার #A-1042 এখানে যুক্ত হবে।",
+        quickAdd: "প্ল্যাটফর্মের বাইরের লেনদেন দ্রুত যোগ করুন",
+        // Pulse (Market News)
+        pulseNote: "নমুনা তথ্য, লাইভ নয়। প্রকৃত সংস্করণে তারিখ, বাজার, একক ও লিংকসহ সরকারি সূত্র উল্লেখ থাকবে।",
+        tPrice: "দাম",
+        tWeather: "আবহাওয়া",
+        tNews: "ফসলের খবর",
+        followLbl: "অনুসরণ:",
+        following: "অনুসরণ করছেন ",
+        follow: "অনুসরণ করুন ",
+        sample: "নমুনা",
+        // Profile
+        demoAcc: "ডেমো অ্যাকাউন্ট",
+        yourBiz: "আপনার ব্যবসা",
+        boughtMo: "এই মাসে কেনা",
+        soldMo: "এই মাসে বিক্রি",
+        yourRec: "আপনার সরবরাহ পূর্ণতা রেকর্ড",
+        recOrds: "সাম্প্রতিক অর্ডার"
+      }
+    };
+
+    const t = k => L[S.lg][k] || L.en[k] || k;
+    const I = (n, c = "") => `<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
+
+    // Bilingual Suppliers, Listings, Plans, Carriers & Market News Data
+    const SUP = {
+      A: { en: "Mymensingh Fresh Farm", bn: "ময়মনসিংহ ফ্রেশ ফার্ম", fr: 92, ot: 90, cn: 3, od: 34, r: 4.6, p: 58, col: "#133a2e" },
+      B: { en: "Jashore Growers Co-op", bn: "যশোর কৃষক সমবায়", fr: 84, ot: 81, cn: 6, od: 21, r: 4.1, p: 55, col: "#9c4a1a" },
+      C: { en: "Gazipur Agro Hub", bn: "গাজীপুর এগ্রো হাব", fr: 95, ot: 94, cn: 1, od: 48, r: 4.8, p: 62, col: "#8c2d38" },
+      D: { en: "Narsingdi Farm", bn: "নরসিংদী ফার্ম", fr: null, od: 0, r: null, p: 52, col: "#254b6e" }
+    };
+    const sn = k => SUP[k][S.lg];
+
+    const LS = [
+      ["A", "Tomato", 600, 58, "Thu"],
+      ["B", "Tomato", 500, 55, "Fri"],
+      ["C", "Tomato", 400, 62, "Thu"],
+      ["D", "Tomato", 300, 52, "Fri"],
+      ["A", "Potato", 2000, 32, "Sat"],
+      ["C", "Onion", 800, 48, "Fri"]
+    ];
+
+    const PL = {
+      cost: {
+        enT: "Lowest cost",
+        bnT: "সবচেয়ে কম খরচ",
+        al: [["D", 300], ["B", 500], ["A", 200]],
+        pc: 54700,
+        tr: 4200,
+        o: 82,
+        bk: "C",
+        enWhy: "Cheapest mix. It leans on a new supplier and a co-op with more past cancellations.",
+        bnWhy: "সবচেয়ে সাশ্রয়ী সমন্বয়। এতে একজন নতুন সরবরাহকারী এবং অতীতে কিছু বাতিল হওয়া একটি সমবায় যুক্ত রয়েছে।"
+      },
+      rel: {
+        enT: "Most reliable",
+        bnT: "সবচেয়ে নির্ভরযোগ্য",
+        al: [["C", 400], ["A", 600]],
+        pc: 59600,
+        tr: 4600,
+        o: 93,
+        bk: "B",
+        enWhy: "Two suppliers with the strongest delivery records. It costs more.",
+        bnWhy: "সেরা ডেলিভারি রেকর্ডধারী দুটি সরবরাহকারী। এতে খরচ কিছুটা বেশি পড়ে।"
+      },
+      bal: {
+        enT: "Best overall",
+        bnT: "সেরা সমন্বয়",
+        al: [["A", 500], ["C", 300], ["B", 200]],
+        pc: 58600,
+        tr: 4400,
+        o: 90,
+        bk: "D",
+        enWhy: "Balances price against delivery record and keeps a backup ready.",
+        bnWhy: "দাম ও ডেলিভারি রেকর্ডের মধ্যে ভারসাম্য রাখে এবং একজন বিকল্প সরবরাহকারী প্রস্তুত রাখে।"
+      }
+    };
+
+    const CR = [
+      {
+        enN: "Rahim Transport",
+        bnN: "রহিম ট্রান্সপোর্ট",
+        enV: "Pickup, 1,500 kg",
+        bnV: "পিকআপ, ১,৫০০ কেজি",
+        pr: 4500,
+        enG: "Return-trip capacity",
+        bnG: "ফিরতি ট্রিপ সুবিধা"
+      },
+      {
+        enN: "Dhaka Cargo Co.",
+        bnN: "ঢাকা কার্গো কোং",
+        enV: "Covered truck, 3,000 kg",
+        bnV: "কভার্ড ট্রাক, ৩,০০০ কেজি",
+        pr: 4900,
+        enG: "",
+        bnG: ""
+      },
+      {
+        enN: "Karim Brothers",
+        bnN: "করিম ব্রাদার্স",
+        enV: "Pickup, 1,000 kg",
+        bnV: "পিকআপ, ১,০০০ কেজি",
+        pr: 4200,
+        enG: "Partial load",
+        bnG: "আংশিক লোড"
+      }
+    ];
+
+    const pl = () => {
+      let k = S.plan;
+      if (S.ms < PL[k].al.length) k = "rel";
+      return k;
+    };
+    const P = () => PL[pl()];
+    const tr = () => (S.car != null ? CR[S.car].pr : P().tr);
+    const tot = () => P().pc + tr();
+    const lastA = () => P().al[P().al.length - 1];
+    const val = () => Math.round((P().pc * S.recv) / 1000);
+
+    const chips = (a, cur, k) =>
+      `<div class="chips">${a.map(x => `<button class="chip ${x[0] == cur ? "on" : ""}" data-a="${k}:${x[0]}">${x[1]}</button>`).join("")}</div>`;
+
+    const stars = r =>
+      r ? `${I("star", "st")} <b>${fd(r)}</b>` : `<span class="badge n">${t("newSup")}</span>`;
+
+    // Views
+    const V = {};
+
+    // Story-driven intro splash carrying what AgriLink actually does
+    V.splash = () => {
+      const s = S.sp;
+      const sc = [
+        // Stage 1: Pooling small lots (300 + 500 + 200 -> 1,000 kg)
+        `<svg class="sc" viewBox="0 0 300 148" fill="none">
+          <g class="ml">
+            <rect x="16" y="22" width="68" height="32" rx="10" fill="rgba(255,255,255,0.14)" stroke="#6ee7b7" stroke-width="1.6"/>
+            <text x="50" y="42" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">${fn(300)} ${t("kg")}</text>
+            <path d="M86 38 L120 64" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="4 3"/>
+          </g>
+          <g class="ml" style="animation-delay:.1s">
+            <rect x="16" y="92" width="68" height="32" rx="10" fill="rgba(255,255,255,0.14)" stroke="#6ee7b7" stroke-width="1.6"/>
+            <text x="50" y="112" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">${fn(200)} ${t("kg")}</text>
+            <path d="M86 108 L120 84" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="4 3"/>
+          </g>
+          <g class="mr" style="animation-delay:.06s">
+            <rect x="216" y="57" width="68" height="32" rx="10" fill="rgba(255,255,255,0.14)" stroke="#6ee7b7" stroke-width="1.6"/>
+            <text x="250" y="77" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">${fn(500)} ${t("kg")}</text>
+            <path d="M214 73 L184 73" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="4 3"/>
+          </g>
+          <circle cx="150" cy="74" r="34" fill="#c85a32"/>
+          <text x="150" y="71" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">${fn(1000)}</text>
+          <text x="150" y="86" fill="#fff" font-size="10.5" font-weight="600" text-anchor="middle">${t("kg")}</text>
+        </svg>
+        <h1>${t("sp1H")}</h1>
+        <p>${t("sp1P")}</p>`,
+
+        // Stage 2: Shared return-trip transport
+        `<svg class="sc" viewBox="0 0 300 148" fill="none">
+          <circle cx="34" cy="96" r="10" fill="#6ee7b7"/>
+          <circle cx="266" cy="96" r="10" fill="#e57a44"/>
+          <path class="dr" d="M44 96 H256" stroke="rgba(255,255,255,0.65)" stroke-width="3" stroke-linecap="round"/>
+          <g class="tk">
+            <rect x="96" y="52" width="54" height="34" rx="6" fill="#c85a32"/>
+            <path d="M150 61 H169 L179 72 V86 H150 Z" fill="#e57a44"/>
+            <circle cx="112" cy="89" r="6.5" fill="#0d261e" stroke="#fff" stroke-width="2.2"/>
+            <circle cx="165" cy="89" r="6.5" fill="#0d261e" stroke="#fff" stroke-width="2.2"/>
+            <text x="123" y="73" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">${fn(1000)} ${t("kg")}</text>
+          </g>
+        </svg>
+        <h1>${t("sp2H")}</h1>
+        <p>${t("sp2P")}</p>`,
+
+        // Stage 3: Verified delivery & prosperity
+        `<svg class="sc" viewBox="0 0 300 148" fill="none">
+          <path d="M55 120 H245" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" stroke-linecap="round"/>
+          <rect class="bar" x="78" y="80" width="32" height="40" rx="6" fill="rgba(255,255,255,0.32)"/>
+          <rect class="bar" x="134" y="54" width="32" height="66" rx="6" fill="#6ee7b7" style="animation-delay:.12s"/>
+          <rect class="bar" x="190" y="24" width="32" height="96" rx="6" fill="#e57a44" style="animation-delay:.24s"/>
+        </svg>
+        <h1>${t("sp3H")}</h1>
+        <p>${t("sp3P")}</p>`
+      ][s];
+
+      return `
+        <div class="sp">
+          <div class="sp-controls">
+            <button data-a="lg">${S.lg === "en" ? "বাংলা" : "English"}</button>
+            <button data-a="skip">${t("skip")}</button>
+          </div>
+          <div class="sp-box">
+            ${sc}
+            <div class="sp-dots">
+              <span class="${s === 0 ? "on" : ""}"></span>
+              <span class="${s === 1 ? "on" : ""}"></span>
+              <span class="${s === 2 ? "on" : ""}"></span>
+            </div>
+            ${
+              s === 2
+                ? `<div class="pop" style="margin-top:20px;font-weight:800;font-size:18px;letter-spacing:.01em">${t("brand")}</div>
+                   <p class="pop" style="font-size:13px;margin-top:3px">${t("motto")}</p>
+                   <button class="btn acc pop" style="margin-top:16px" data-a="skip">${t("enter")}</button>`
+                : ""
+            }
+          </div>
+        </div>`;
+    };
+
+    V.auth = () => {
+      const c = S.au === "up";
+      return `
+        <div class="auth-box">
+          <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+            <button class="chip" data-a="lg">${S.lg === "en" ? "বাংলা" : "English"}</button>
+          </div>
+          <div style="text-align:center;padding:8px 0 14px">
+            <div style="display:inline-grid;place-items:center;width:58px;height:58px;border-radius:17px;background:var(--pri);color:#fff">${I("pool")}</div>
+            <h2 style="margin-top:10px">${t("brand")}</h2>
+            <p class="mut" style="margin:2px 0 0">${t("motto")}</p>
+          </div>
+          ${chips([["in", t("login")], ["up", t("create")]], S.au, "au")}
+          <div class="card">
+            ${c ? `<label>${t("name")}</label><input value="${t("bizDef")}">` : ""}
+            <label>${t("ph")}</label>
+            <input value="${S.lg === "bn" ? "০১XXXXXXXXX" : "01XXXXXXXXX"}" inputmode="tel">
+            <label>${t("pw")}</label>
+            <input type="password" value="demo-only">
+            ${
+              c
+                ? `<label>${t("use")}</label>
+                   <div class="sel">
+                     ${[
+                       ["buyer", "cart", "b"],
+                       ["seller", "leaf", "s"],
+                       ["transporter", "truck", "c"]
+                     ]
+                       .map(x => `<button class="${S.role === x[0] ? "on" : ""}" data-a="role:${x[0]}">${I(x[1])}${t(x[2])}</button>`)
+                       .join("")}
+                   </div>`
+                : ""
+            }
+            <button class="btn" data-a="login">${c ? t("create") : t("login")}</button>
+            <p class="mut" style="margin:10px 0 0">${t("demoOnly")}</p>
+          </div>
+        </div>`;
+    };
+
+    V.hub = () => {
+      const T = {
+        buyer: [["cart", "buy", "market"], ["leaf", "sell", "sell"], ["truck", "veh", "vehicle"], ["box", "ord", "order"], ["book", "book", "book"], ["chart", "pulse", "pulse"], ["user", "me", "me"], ["home", "home", "hub"]],
+        seller: [["leaf", "sell", "sell"], ["cart", "buy", "market"], ["truck", "veh", "vehicle"], ["box", "ord", "order"], ["book", "book", "book"], ["chart", "pulse", "pulse"], ["user", "me", "me"], ["home", "home", "hub"]],
+        transporter: [["truck", "veh", "vehicle"], ["cart", "buy", "market"], ["leaf", "sell", "sell"], ["box", "ord", "order"], ["book", "book", "book"], ["chart", "pulse", "pulse"], ["user", "me", "me"], ["home", "home", "hub"]]
+      }[S.role];
+
+      const ST = [t("stShort0"), t("st1"), t("st2"), t("stShort3"), t("st4")][S.stage];
+
+      return `
+        <div class="hero">
+          <div class="hero-badge">${I("pool")} ${t("motto")}</div>
+          <h2>${t("hi")}</h2>
+          <p>${t("mottoSub")}</p>
+          <input placeholder="${t("srch")}" aria-label="${t("srch")}">
+        </div>
+
+        <div class="svc">
+          ${T.map(x => `<button data-go="${x[2]}">${I(x[0])}<span>${t(x[1])}</span></button>`).join("")}
+        </div>
+
+        <div class="g2" style="margin-bottom:18px">
+          <button class="card" data-go="pulse">
+            <h3>${t("today")}</h3>
+            <div class="row">
+              <span style="display:inline-flex;align-items:center;gap:6px">${I("cloud")} ${t("weatherSample")}</span>
+              <b>${t("tomatoSamplePrice")}</b>
+            </div>
+            <div style="margin-top:8px"><span class="badge n">${t("sampleNotLive")}</span></div>
+          </button>
+
+          <button class="card" data-go="order">
+            <h3>${t("activeOrd")}</h3>
+            <div class="row">
+              <span class="mut">${t("activeOrdSub")}</span>
+              <span class="badge">${ST}</span>
+            </div>
+          </button>
+        </div>
+
+        <h3>${t("buyAgain")}</h3>
+        <div class="hs">
+          ${LS.slice(0, 3)
+            .map(
+              l => `
+                <button class="card" data-go="profile" data-v="${l[0]}">
+                  <div class="sw" style="background:${SUP[l[0]].col};width:100%;height:54px;margin-bottom:8px">${t(l[1])[0]}</div>
+                  <b>${t(l[1])}</b>
+                  <div class="mut">${fm(l[3])}/${t("kg")}</div>
+                </button>`
+            )
+            .join("")}
+        </div>`;
+    };
+
+    V.market = () => {
+      let f = LS.filter(l => S.mk === "All" || l[1] === S.mk);
+      const k = {
+        best: l => -(SUP[l[0]].fr || 60),
+        price: l => l[3],
+        rel: l => -(SUP[l[0]].fr || 0),
+        rate: l => -(SUP[l[0]].r || 0)
+      }[S.srt];
+      f = f.slice().sort((a, b) => k(a) - k(b));
+
+      return `
+        <h2>${t("buy")}</h2>
+        ${chips([["All", t("All")], ["Tomato", t("Tomato")], ["Potato", t("Potato")], ["Onion", t("Onion")]], S.mk, "mk")}
+        ${chips([["best", t("best")], ["price", t("price")], ["rel", t("rel")], ["rate", t("rate")]], S.srt, "srt")}
+        <div class="g3">
+          ${f
+            .map(l => {
+              const s = SUP[l[0]];
+              return `
+                <div class="card">
+                  <div class="pc">
+                    <div class="sw" style="background:${s.col}">${t(l[1])[0]}</div>
+                    <div style="flex:1">
+                      <b>${t(l[1])}</b> <span class="badge">${t("verSample")}</span><br>
+                      <span class="mut">${sn(l[0])}</span>
+                      <div>${stars(s.r)}${s.fr ? ` <span class="mut">${t("delivered")} ${fn(s.fr)}%</span>` : ""}</div>
+                      <div class="big">${fm(l[3])}<span class="mut" style="font-size:13px">/${t("kg")}</span></div>
+                      <span class="mut">${fn(l[2])} ${t("kg")}, ${t("delivBy")} ${t(l[4])}</span>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:8px;margin-top:8px">
+                    <button class="btn alt" data-go="profile" data-v="${l[0]}">${t("viewSup")}</button>
+                    <button class="btn" data-go="req">${t("addReq")}</button>
+                  </div>
+                </div>`;
+            })
+            .join("")}
+        </div>`;
+    };
+
+    V.profile = () => {
+      const s = SUP[S.sup];
+      return `
+        <div style="max-width:640px">
+          <h2>${sn(S.sup)}</h2>
+          <span class="badge">${t("idVer")}</span>${s.fr ? "" : ` <span class="badge n">${t("newSupHist")}</span>`}
+          <div class="card" style="margin-top:12px">
+            <h3>${t("delivRec")}</h3>
+            <p class="mut">${t("buyerConf")}</p>
+            ${
+              s.fr
+                ? `<div class="row"><span>${t("compOrd")}</span><b>${fn(s.od)}</b></div>
+                   <div class="row"><span>${t("fulfill")}</span><b>${fn(s.fr)}%</b></div>
+                   <div class="row"><span>${t("onTime")}</span><b>${fn(s.ot)}%</b></div>
+                   <div class="row"><span>${t("cxAfter")}</span><b>${fn(s.cn)}</b></div>`
+                : `<p>${t("noConfYet")}</p>`
+            }
+          </div>
+          <button class="btn" data-go="req">${t("reqQuote")}</button>
+        </div>`;
+    };
+
+    V.req = () => `
+      <h2>${t("reqTitle")}</h2>
+      <div class="g2">
+        <div class="card">
+          <label>${t("typeSpeak")}</label>
+          <textarea rows="2" placeholder="${t("sampleTxt")}">${S.pr ? t("sampleTxt") : ""}</textarea>
+          <button class="btn alt" data-a="parse">${t("fillForm")}</button>
+          <p class="mut" style="margin:8px 0 0">${t("demoParse")}</p>
+        </div>
+        <div class="card">
+          <label>${t("prod")}</label>
+          <select><option>${t("Tomato")}</option></select>
+          <label>${t("qtyKg")}</label>
+          <input value="${fn(1000)}" readonly>
+          <label>${t("delivTo")}</label>
+          <input value="${t("dhaka")}">
+          <label>${t("neededBy")}</label>
+          <input type="date" value="2026-12-24">
+          <label>${t("maxSup")}</label>
+          ${chips([["1", t("one")], ["2", t("two")], ["3", t("three")]], "" + S.ms, "ms")}
+          <label>${t("matters")}</label>
+          ${chips([["cost", t("cost")], ["rel", t("mostRel")], ["bal", t("bal")]], S.plan, "plan")}
+          <button class="btn" data-a="gen">${t("getRec")}</button>
+        </div>
+      </div>`;
+
+    V.rec = () => {
+      const p = P();
+      const pTitle = S.lg === "bn" ? p.bnT : p.enT;
+      const pWhy = S.lg === "bn" ? p.bnWhy : p.enWhy;
+
+      return `
+        <h2>${t("recTitle")}</h2>
+        <p class="mut">${t("recNote")}</p>
+        ${chips([["cost", t("cost")], ["rel", t("mostRel")], ["bal", t("bal")]], pl(), "plan")}
+        ${
+          S.ms < PL[S.plan].al.length
+            ? `<div class="card" style="background:var(--acc2);color:var(--acc-ink)">
+                 ${t("capWarn1")}${fn(S.ms)}${S.ms > 1 ? t("capWarn2Pl") : t("capWarn2")}${S.ms === 1 ? t("capWarnSingle") : ""}
+               </div>`
+            : ""
+        }
+        <div class="g2">
+          <div>
+            <div class="card">
+              <h3>${pTitle}</h3>
+              ${p.al
+                .map(
+                  a => `
+                    <div class="row">
+                      <button style="background:none;border:0;color:var(--pri-ink);font:inherit;font-weight:600;padding:0;cursor:pointer" data-go="profile" data-v="${a[0]}">${sn(a[0])}</button>
+                      <b>${fn(a[1])} ${t("kg")} ${t("at")} ${fm(SUP[a[0]].p)}</b>
+                    </div>`
+                )
+                .join("")}
+              <div class="row"><span>${t("produce")}</span><b>${fm(p.pc)}</b></div>
+              <div class="row"><span>${t("transport")}</span><b>${fm(tr())}</b></div>
+              <div class="row"><span>${t("totDeliv")}</span><b class="big">${fm(tot())}</b></div>
+            </div>
+
+            <div class="card">
+              <h3>${t("estOtif")}: ${fn(p.o)}%</h3>
+              <p class="mut">${t("synEst")}</p>
+              <p>${pWhy}</p>
+              <div class="row"><span>${t("backupSup")}</span><b>${sn(p.bk)}</b></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3>${t("transport")}</h3>
+              ${CR.map((c, i) => {
+                const cn = S.lg === "bn" ? c.bnN : c.enN;
+                const cv = S.lg === "bn" ? c.bnV : c.enV;
+                const cg = S.lg === "bn" ? c.bnG : c.enG;
+                return `
+                  <button class="card" style="margin:0 0 8px;${S.car === i ? "border-color:var(--pri);border-width:2px;background:var(--pri2)" : ""}" data-a="car:${i}">
+                    <div class="row"><b>${cn}</b><b>${fm(c.pr)}</b></div>
+                    <span class="mut">${cv}</span> ${cg ? `<span class="badge">${cg}</span>` : ""}
+                  </button>`;
+              }).join("")}
+            </div>
+            <button class="btn" data-a="place">${t("approvePlace")}</button>
+          </div>
+        </div>`;
+    };
+
+    V.order = () => {
+      const p = P();
+      const l = lastA();
+      const bk = p.bk;
+      const d = (SUP[bk].p - SUP[l[0]].p) * l[1];
+      const ST = [t("st0"), t("st1"), t("st2"), t("st3"), t("st4")];
+      const carName = S.car != null ? (S.lg === "bn" ? CR[S.car].bnN : CR[S.car].enN) : t("notChosen");
+
+      return `
+        <h2>${t("ordId")}</h2>
+        <p class="mut">${t("activeOrdSub")}</p>
+        <div class="steps">${ST.map((_, i) => `<span class="${i <= S.stage ? "on" : ""}"></span>`).join("")}</div>
+        <span class="badge">${ST[S.stage]}</span>
+
+        <div class="g2" style="margin-top:12px">
+          <div class="card">
+            <h3>${t("suppliers")}</h3>
+            ${p.al
+              .map(a => `<div class="row"><span>${sn(a[0])}</span><b>${fn(a[1])} ${t("kg")}${S.cx > 0 && a === l ? ` ${t("cancelled")}` : ""}</b></div>`)
+              .join("")}
+            <div class="row"><span>${t("transport")}</span><b>${carName}</b></div>
+          </div>
+
+          <div>
+            ${
+              S.cx === 1
+                ? `<div class="card" style="background:var(--bad2)">
+                     <h3>${sn(l[0])} ${t("cxMsg1")} ${fn(l[1])} ${t("kg")}</h3>
+                     <p>${t("cxMsg2")} ${sn(bk)}, ${fn(l[1])} ${t("kg")} ${t("at")} ${fm(SUP[bk].p)}/${t("kg")}. ${t("cxMsg3")} ${d >= 0 ? "+" : "−"}${fm(Math.abs(d))}.</p>
+                     <button class="btn" data-a="appr">${t("apprRep")}</button>
+                     <button class="btn bad" data-a="rej">${t("rej")}</button>
+                   </div>`
+                : ""
+            }
+            ${S.cx === 2 ? `<div class="card"><p class="ok" style="margin:0"><b>${t("repAppr")}</b> ${sn(bk)} ${t("nowCovers")} ${fn(l[1])} ${t("kg")}.</p></div>` : ""}
+            ${S.cx === 3 ? `<div class="card"><p class="warn" style="margin:0"><b>${t("shortRec")}</b> ${fn(l[1])} ${t("kg")}.</p></div>` : ""}
+            ${S.stage < 3 && S.cx !== 1 ? `<button class="btn" data-a="next">${t("simNext")}</button>` : ""}
+            ${(S.stage === 1 || S.stage === 2) && S.cx === 0 ? `<button class="btn bad" data-a="cancel">${t("simCx")}</button>` : ""}
+            ${
+              S.stage === 3
+                ? `<div class="card">
+                     <h3>${t("confArr")}</h3>
+                     <label>${t("recvQty")}</label>
+                     <input id="rv" type="number" value="${1000 - (S.cx === 3 ? l[1] : 0)}">
+                     <button class="btn" data-a="conf">${t("confRecv")}</button>
+                     <p class="mut" style="margin:8px 0 0">${t("onlyConf")}</p>
+                   </div>`
+                : ""
+            }
+            ${
+              S.stage === 4
+                ? `<div class="card">
+                     <p class="ok"><b>${t("compMsg")}</b> ${fn(S.recv)} ${t("kg")} ${t("recInBook")}</p>
+                     <button class="btn" data-go="book">${t("seeBook")}</button>
+                   </div>`
+                : ""
+            }
+          </div>
+        </div>`;
+    };
+
+    V.vehicle = () => `
+      <h2>${t("veh")}</h2>
+      ${chips([["req", t("reqVeh")], ["post", t("postTrip")]], S.vm, "vm")}
+      <div class="g2">
+        <div class="card">
+          <label>${t("date")}</label>
+          <input type="date" value="2026-12-24">
+          <label>${t("from")}</label>
+          <input value="${t("mymensingh")}">
+          <label>${t("to")}</label>
+          <input value="${t("dhaka")}">
+          <label>${S.vm === "req" ? t("loadKg") : t("freeCap")}</label>
+          <input value="${fn(1000)}">
+          <label>${t("vehType")}</label>
+          <select>
+            <option>${t("pickup")}</option>
+            <option>${t("covTruck")}</option>
+            <option>${t("refrig")}</option>
+          </select>
+          <button class="btn" data-a="vgo">${S.vm === "req" ? t("findVeh") : t("postTrip")}</button>
+        </div>
+        <div>
+          ${
+            S.vd
+              ? S.vm === "req"
+                ? CR.map(c => {
+                    const cn = S.lg === "bn" ? c.bnN : c.enN;
+                    const cv = S.lg === "bn" ? c.bnV : c.enV;
+                    const cg = S.lg === "bn" ? c.bnG : c.enG;
+                    return `
+                      <div class="card">
+                        <div class="row"><b>${cn}</b><b>${fm(c.pr)}</b></div>
+                        <span class="mut">${cv}</span> ${cg ? `<span class="badge">${cg}</span>` : ""}
+                        <button class="btn alt">${t("reqThisVeh")}</button>
+                      </div>`;
+                  }).join("")
+                : `<div class="card"><p class="ok" style="margin:0"><b>${t("tripPosted")}</b> ${t("tripPostedSub")}</p></div>`
+              : ""
+          }
+        </div>
+      </div>`;
+
+    V.sell = () => `
+      <div style="max-width:640px">
+        <h2>${t("postList")}</h2>
+        <div class="card">
+          <label>${t("prod")}</label>
+          <select>
+            <option>${t("Tomato")}</option>
+            <option>${t("Potato")}</option>
+            <option>${t("Onion")}</option>
+          </select>
+          <label>${t("qtyAvail")}</label>
+          <input value="${fn(800)}" inputmode="numeric">
+          <label>${t("pricePerKg")}</label>
+          <input value="${fn(58)}" inputmode="numeric">
+          <label>${t("readyBy")}</label>
+          <input type="date" value="2026-12-24">
+          <button class="btn" data-a="sgo">${t("postList")}</button>
+        </div>
+        ${S.sd ? `<div class="card"><p class="ok" style="margin:0"><b>${t("listPosted")}</b> ${t("listPostedSub")}</p></div>` : ""}
+      </div>`;
+
+    V.book = () => {
+      const d = S.stage === 4;
+      const v = val();
+      return `
+        <h2>${t("book")}</h2>
+        <p class="mut">${t("privBiz")}</p>
+        <div class="g2">
+          <div class="card">
+            <div class="row"><span>${t("boughtToday")}</span><b>${fm(18400 + (d ? v : 0))}</b></div>
+            <div class="row"><span>${t("soldToday")}</span><b>${fm(24300)}</b></div>
+            <div class="row"><span>${t("estMargin")}</span><b>${fm(3100)}</b></div>
+            <div class="row"><span>${t("dues")}</span><b>${fm(6200)}</b></div>
+          </div>
+
+          <div class="card">
+            <h3>${t("entries")}</h3>
+            ${
+              d
+                ? `<div class="row"><span>#A-1042, ${fn(S.recv)} ${t("kg")} ${t("Tomato")} <span class="badge">${t("verified")}</span></span><b>${fm(v)}</b></div>`
+                : `<p class="mut">${t("ordAppears")}</p>`
+            }
+            <div class="row"><span>${t("Potato")}, ${fn(300)} ${t("kg")} <span class="badge">${t("verified")}</span></span><b>${fm(9600)}</b></div>
+            <div class="row"><span>${t("Onion")}, ${fn(100)} ${t("kg")} <span class="badge">${t("verified")}</span></span><b>${fm(4800)}</b></div>
+            ${
+              S.qd
+                ? `<div class="row"><span>${S.lg === "bn" ? "নগদ কেনা, ৫০ কেজি পেঁয়াজ" : "Cash purchase, 50 kg onions"} <span class="badge n">${t("selfRep")}</span></span><b>${fm(2400)}</b></div>`
+                : ""
+            }
+            <button class="btn alt" data-a="qd">${t("quickAdd")}</button>
+          </div>
+        </div>`;
+    };
+
+    // Market News (Pulse) — Fully preserved & 100% translated
+    V.pulse = () => {
+      const D = {
+        price: [
+          [t("Tomato"), S.lg === "bn" ? "ঢাকা পাইকারি, ৳৬০ থেকে ৳৭০ প্রতি কেজি" : "Dhaka wholesale, ৳60 to ৳70 per kg", S.lg === "bn" ? "আগের নমুনা প্রতিবেদনের চেয়ে বেশি" : "Up from the previous sample report"],
+          [t("Potato"), S.lg === "bn" ? "ঢাকা পাইকারি, ৳৩০ থেকে ৳৩৪ প্রতি কেজি" : "Dhaka wholesale, ৳30 to ৳34 per kg", S.lg === "bn" ? "স্থিতিশীল" : "Steady"],
+          [t("Onion"), S.lg === "bn" ? "ঢাকা পাইকারি, ৳৪৬ থেকে ৳৫২ প্রতি কেজি" : "Dhaka wholesale, ৳46 to ৳52 per kg", S.lg === "bn" ? "আগের নমুনা প্রতিবেদনের চেয়ে কম" : "Down from the previous sample report"]
+        ],
+        weather: [
+          [S.lg === "bn" ? "ভারী বৃষ্টিপাতের সতর্কতা" : "Heavy rainfall advisory", S.lg === "bn" ? "উত্তরাঞ্চলীয় জেলাসমূহ, ৪৮ ঘণ্টার জন্য প্রযোজ্য" : "Northern districts, valid 48 hours", S.lg === "bn" ? "ফসল সংগ্রহ ও পরিবহন ব্যাহত হতে পারে।" : "Harvest and transport may be affected."],
+          [S.lg === "bn" ? "তাপপ্রবাহ সতর্কতা" : "Heat advisory", S.lg === "bn" ? "মধ্যাঞ্চল, ২৪ ঘণ্টার জন্য প্রযোজ্য" : "Central region, valid 24 hours", S.lg === "bn" ? "পরিবহনের সময় ফসল সুরক্ষিত রাখুন।" : "Protect produce in transit."]
+        ],
+        news: [
+          [S.lg === "bn" ? "সবজি আমদানি সংক্রান্ত মন্ত্রণালয়ের বিজ্ঞপ্তি" : "Ministry notice on vegetable imports", S.lg === "bn" ? "মূল বিজ্ঞপ্তির লিংক এখানে যুক্ত থাকবে" : "Original notice would be linked here", S.lg === "bn" ? "টমেটো ও পেঁয়াজ ক্রেতাদের ওপর প্রভাব ফেলবে।" : "Affects tomato and onion buyers."],
+          [S.lg === "bn" ? "ফসলের রোগবালাই সতর্কতা" : "Crop disease alert", S.lg === "bn" ? "কৃষি অধিদপ্তরের বিজ্ঞপ্তি এখানে যুক্ত থাকবে" : "Department notice would be linked here", S.lg === "bn" ? "অর্ডার করার আগে আক্রান্ত জেলাগুলো যাচাই করুন।" : "Check affected districts before ordering."]
+        ]
+      }[S.tab];
+
+      const crops = ["Tomato", "Potato", "Onion"];
+
+      return `
+        <h2>${t("pulse")}</h2>
+        <div class="card" style="background:var(--acc2);color:var(--acc-ink)">${t("pulseNote")}</div>
+        ${chips([["price", t("tPrice")], ["weather", t("tWeather")], ["news", t("tNews")]], S.tab, "tab")}
+        <div class="mut">${t("followLbl")}</div>
+        <div class="chips">
+          ${crops.map((n, i) => `<button class="chip ${S.fl[i] ? "on" : ""}" data-a="fl:${i}">${S.fl[i] ? t("following") : t("follow")}${t(n)}</button>`).join("")}
+        </div>
+        <div class="g3">
+          ${D.map(
+            x => `
+              <div class="card">
+                <h3>${x[0]}</h3>
+                <div>${x[1]}</div>
+                <p class="mut">${x[2]}</p>
+                <span class="badge n">${t("sample")}</span>
+              </div>`
+          ).join("")}
+        </div>`;
+    };
+
+    V.me = () => {
+      const rMap = { buyer: t("b"), seller: t("s"), transporter: t("c") };
+      return `
+        <div class="g2">
+          <div class="card" style="text-align:center">
+            <div style="display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--pri2);color:var(--pri)">${I("user")}</div>
+            <h2 style="margin-top:8px">${t("bizDef")}</h2>
+            <span class="badge">${rMap[S.role]}</span> <span class="badge n">${t("demoAcc")}</span>
+            <button class="btn alt" style="margin-top:16px" data-a="out">${t("out")}</button>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3>${t("yourBiz")}</h3>
+              <div class="row"><span>${t("compOrd")}</span><b>${fn(42 + (S.stage === 4 ? 1 : 0))}</b></div>
+              <div class="row"><span>${t("boughtMo")}</span><b>${fm(412000 + (S.stage === 4 ? val() : 0))}</b></div>
+              <div class="row"><span>${t("soldMo")}</span><b>${fm(268000)}</b></div>
+              <div class="row"><span>${t("yourRec")}</span><b>${fn(94)}%</b></div>
+            </div>
+
+            <div class="card">
+              <h3>${t("recOrds")}</h3>
+              <div class="row"><span>${t("Potato")}, ${fn(300)} ${t("kg")}</span><b>${fm(9600)}</b></div>
+              <div class="row"><span>${t("Onion")}, ${fn(100)} ${t("kg")}</span><b>${fm(4800)}</b></div>
+            </div>
+          </div>
+        </div>`;
+    };
+
+    const TT = {
+      sell: () => t("sell"),
+      hub: () => (S.lg === "bn" ? "এগ্রিলিংক" : "AgriLink"),
+      market: () => t("buy"),
+      profile: () => t("supTitle"),
+      req: () => t("reqTitle"),
+      rec: () => t("recTitle"),
+      order: () => t("ord"),
+      vehicle: () => t("veh"),
+      book: () => t("book"),
+      pulse: () => t("pulse"),
+      me: () => t("me")
+    };
+
+    const NV = [
+      ["hub", "home", "home"],
+      ["order", "box", "ord"],
+      ["pulse", "chart", "pulse"],
+      ["book", "book", "book"],
+      ["me", "user", "me"]
+    ];
+
+    const DNV = [
+      ["hub", "home", "home"],
+      ["market", "cart", "buy"],
+      ["sell", "leaf", "sell"],
+      ["vehicle", "truck", "veh"],
+      ["order", "box", "ord"],
+      ["pulse", "chart", "pulse"],
+      ["book", "book", "book"],
+      ["me", "user", "me"]
+    ];
+
+    let tm;
+
+    function applyTheme() {
+      if (S.th === "auto") {
+        document.documentElement.removeAttribute("data-theme");
+      } else {
+        document.documentElement.setAttribute("data-theme", S.th);
+      }
+    }
+
+    function R() {
+      applyTheme();
+      document.documentElement.lang = S.lg === "bn" ? "bn" : "en";
+      const sc = S.scr;
+
+      if (sc === "splash") {
+        $("#app").innerHTML = V.splash();
+        return;
+      }
+
+      if (sc === "auth") {
+        $("#app").innerHTML = V.auth();
+        return;
+      }
+
+      const ti = TT[sc] ? TT[sc]() : t("brand");
+
+      $("#app").innerHTML = `
+        <div class="shell">
+          <aside class="intro">
+            <div class="brand-head">
+              <div class="brand-mark">${I("pool")}</div>
+              <h1>${t("brand")}</h1>
+            </div>
+            <div class="motto-pill">${t("motto")}</div>
+            <div class="dnav">
+              ${DNV.map(n => `<button class="${n[0] === sc ? "on" : ""}" data-go="${n[0]}">${I(n[1])}<span>${t(n[2])}</span></button>`).join("")}
+            </div>
+            <div class="flow-guide">
+              <p class="mut" style="font-size:11.5px">${t("protoShort")}</p>
+              <p><b>${t("tryFlow")}</b></p>
+              <ol>
+                <li>${t("step1")}</li>
+                <li>${t("step2")}</li>
+                <li>${t("step3")}</li>
+                <li>${t("step4")}</li>
+                <li>${t("step5")}</li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="workspace">
+            <header>
+              ${S.h.length && sc !== "hub" ? `<button data-a="back" aria-label="Back">${I("back")}</button>` : ""}
+              <b>${ti}</b>
+              <button data-a="th" aria-label="Toggle theme">${I("sun")}</button>
+              <button data-a="lg">${S.lg === "en" ? "বাংলা" : "English"}</button>
+            </header>
+            <div class="syn">${t("protoNote")}</div>
+            <main>${V[sc]()}</main>
+          </div>
+
+          <nav class="mnav">
+            ${NV.map(n => `<button class="${n[0] === sc ? "on" : ""}" data-go="${n[0]}">${I(n[1])}<span>${t(n[2])}</span></button>`).join("")}
+          </nav>
+        </div>`;
+    }
+
+    function splash() {
+      clearTimeout(tm);
+      S.scr = "splash";
+      S.sp = 0;
+      R();
+      tm = setTimeout(() => {
+        S.sp = 1;
+        R();
+        tm = setTimeout(() => {
+          S.sp = 2;
+          R();
+        }, 1500);
+      }, 1500);
+    }
+
+    function go(g, v) {
+      if (v) S.sup = v;
+      if (g !== S.scr) S.h.push(S.scr);
+      S.scr = g;
+      R();
+      scrollTo(0, 0);
+    }
+
+    document.addEventListener("click", e => {
+      const x = e.target.closest("[data-go],[data-a]");
+      if (!x) return;
+      if (x.dataset.go) {
+        go(x.dataset.go, x.dataset.v);
+        return;
+      }
+      const [k, v] = x.dataset.a.split(":");
+      if (k === "skip") {
+        clearTimeout(tm);
+        S.scr = "auth";
+        S.h = [];
+      } else if (k === "login") {
+        S.scr = "hub";
+        S.h = [];
+      } else if (k === "out") {
+        S.scr = "auth";
+        S.h = [];
+      } else if (k === "back") {
+        S.scr = S.h.pop() || "hub";
+      } else if (k === "lg") {
+        S.lg = S.lg === "en" ? "bn" : "en";
+      } else if (k === "th") {
+        S.th = S.th === "dark" ? "light" : "dark";
+      } else if (k === "au") {
+        S.au = v;
+      } else if (k === "role") {
+        S.role = v;
+      } else if (k === "srt") {
+        S.srt = v;
+      } else if (k === "mk") {
+        S.mk = v;
+      } else if (k === "plan") {
+        S.plan = v;
+      } else if (k === "ms") {
+        S.ms = +v;
+      } else if (k === "car") {
+        S.car = +v;
+      } else if (k === "tab") {
+        S.tab = v;
+      } else if (k === "vm") {
+        S.vm = v;
+        S.vd = 0;
+      } else if (k === "vgo") {
+        S.vd = 1;
+      } else if (k === "parse") {
+        S.pr = 1;
+      } else if (k === "sgo") {
+        S.sd = 1;
+      } else if (k === "qd") {
+        S.qd = 1;
+      } else if (k === "fl") {
+        S.fl[+v] = S.fl[+v] ? 0 : 1;
+      } else if (k === "gen") {
+        go("rec");
+        return;
+      } else if (k === "place") {
+        S.stage = 0;
+        S.cx = 0;
+        go("order");
+        return;
+      } else if (k === "next") {
+        S.stage = Math.min(3, S.stage + 1);
+      } else if (k === "cancel") {
+        S.cx = 1;
+      } else if (k === "appr") {
+        S.cx = 2;
+      } else if (k === "rej") {
+        S.cx = 3;
+      } else if (k === "conf") {
+        S.recv = Math.max(0, Math.min(1000, +$("#rv").value || 0));
+        S.stage = 4;
+      }
+      R();
+    });
+
+    splash();
+  </script>
+</body>
+</html>
